@@ -1,0 +1,66 @@
+[project]
+name = "fitness-memberships"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Alexander Kokorin",email = "kokoralexander@yandex.ru"}
+]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard] (>=0.168.1,<0.169.0)",
+    "sqlalchemy (>=2.1.10,<3.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+name = "fitness-memberships"
+version = "0.1.0"
+package-mode = false # Отключить режим пакета (для FastAPI)
+
+
+[dependency-groups]
+lint = [
+    "ruff (>=0.17.7,<0.18.0)",
+    "mypy (>=2.5.0,<3.0.0)"
+]
+dev = [
+    "pytest (>=9.2.0,<10.0.0)",
+    "httpx (>=0.29.0,<0.30.0)"
+]
+
+[tool.ruff]
+line-length = 119
+exclude = [
+    ".git",
+    "__pycache__",
+    ".venv",
+    "venv",
+    ".mypy_cache",
+    "alembic/versions",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+ignore = []
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+
+[tool.mypy]
+disallow_untyped_defs = true
+no_implicit_optional = true
+warn_return_any = true
+check_untyped_defs = true
+ignore_missing_imports = true
+exclude = '(venv|\.venv|alembic)'
+plugins = ["pydantic.mypy"]
